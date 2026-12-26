@@ -1,7 +1,7 @@
-# 构建输出
+# 构建输出（保留 dist/ 中的发布成品 EXE）
 bin/
 obj/
-dist/
+dist/*.config
 *.exe.config
 
 # Visual Studio / Rider / 用户文件
