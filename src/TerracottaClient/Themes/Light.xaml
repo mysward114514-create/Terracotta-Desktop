@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- 浅色主题令牌 -->
+    <sys:String x:Key="ThemeName">light</sys:String>
+
+    <SolidColorBrush x:Key="WindowBg" Color="#F4F5F7" />
+    <SolidColorBrush x:Key="SidebarBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="HeaderBg" Color="#F4F5F7" />
+    <SolidColorBrush x:Key="CardBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CardBgAlt" Color="#F7F8FA" />
+    <SolidColorBrush x:Key="CardHover" Color="#FBFCFD" />
+    <SolidColorBrush x:Key="CardBorder" Color="#E4E7EC" />
+    <SolidColorBrush x:Key="Divider" Color="#E9ECF0" />
+    <SolidColorBrush x:Key="WindowBorder" Color="#D9DDE3" />
+
+    <SolidColorBrush x:Key="TextPrimary" Color="#16191E" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#58616F" />
+    <SolidColorBrush x:Key="TextMuted" Color="#8B93A1" />
+    <SolidColorBrush x:Key="TextOnAccent" Color="#FFFFFF" />
+
+    <SolidColorBrush x:Key="Accent" Color="#D2623A" />
+    <SolidColorBrush x:Key="AccentHover" Color="#DE6F45" />
+    <SolidColorBrush x:Key="AccentPressed" Color="#C05530" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#FBEAE2" />
+    <SolidColorBrush x:Key="AccentBorder" Color="#F1C7B6" />
+
+    <SolidColorBrush x:Key="Success" Color="#2E9E4B" />
+    <SolidColorBrush x:Key="SuccessSoft" Color="#E3F5E7" />
+    <SolidColorBrush x:Key="Warning" Color="#B8830B" />
+    <SolidColorBrush x:Key="WarningSoft" Color="#FBF0D4" />
+    <SolidColorBrush x:Key="Danger" Color="#D0353B" />
+    <SolidColorBrush x:Key="DangerSoft" Color="#FBE4E5" />
+    <SolidColorBrush x:Key="Info" Color="#2B6FD6" />
+    <SolidColorBrush x:Key="InfoSoft" Color="#E4EEFC" />
+
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="InputBorder" Color="#D8DDE4" />
+    <SolidColorBrush x:Key="InputFocus" Color="#D2623A" />
+
+    <SolidColorBrush x:Key="NavHoverBg" Color="#F1F3F6" />
+    <SolidColorBrush x:Key="NavActiveBg" Color="#FBEAE2" />
+    <SolidColorBrush x:Key="NavActiveText" Color="#B94F2A" />
+
+    <SolidColorBrush x:Key="GhostHoverBg" Color="#EEF0F4" />
+    <SolidColorBrush x:Key="ScrollThumb" Color="#C9CED6" />
+    <SolidColorBrush x:Key="ScrollThumbHover" Color="#A9B0BB" />
+
+    <SolidColorBrush x:Key="CodeBg" Color="#F7F2EF" />
+    <SolidColorBrush x:Key="CodeBorder" Color="#EBD9CF" />
+    <SolidColorBrush x:Key="CodeText" Color="#8E3F1F" />
+
+    <SolidColorBrush x:Key="OverlayBg" Color="#66000000" />
+    <SolidColorBrush x:Key="ToastBg" Color="#1E232B" />
+    <SolidColorBrush x:Key="ToastText" Color="#F2F4F7" />
+
+    <SolidColorBrush x:Key="PixelA" Color="#E07A4F" />
+    <SolidColorBrush x:Key="PixelB" Color="#C9603A" />
+    <SolidColorBrush x:Key="PixelC" Color="#F0A07C" />
+    <SolidColorBrush x:Key="PixelD" Color="#A84E2C" />
+    <SolidColorBrush x:Key="GrassTop" Color="#6CBF4B" />
+    <SolidColorBrush x:Key="GrassSide" Color="#8A5A3B" />
+
+</ResourceDictionary>

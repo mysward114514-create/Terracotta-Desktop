@@ -1,0 +1,200 @@
+<UserControl x:Class="TerracottaClient.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
+        <StackPanel MaxWidth="900" HorizontalAlignment="Stretch">
+
+            <!-- 外观 -->
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconSun}" Style="{StaticResource Icon}"
+                              Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="外观" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="主题" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="跟随系统会读取 Windows 的深浅色设置。" Style="{StaticResource MutedText}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                        <Border Grid.Column="1" Style="{StaticResource CardAlt}" Padding="4" CornerRadius="10">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Style="{StaticResource SegmentButton}" Content="跟随系统" GroupName="Theme"
+                                             IsChecked="{Binding ThemeMode, Converter={StaticResource Equality}, ConverterParameter=system}" />
+                                <RadioButton Style="{StaticResource SegmentButton}" Content="浅色" GroupName="Theme"
+                                             IsChecked="{Binding ThemeMode, Converter={StaticResource Equality}, ConverterParameter=light}" />
+                                <RadioButton Style="{StaticResource SegmentButton}" Content="深色" GroupName="Theme"
+                                             IsChecked="{Binding ThemeMode, Converter={StaticResource Equality}, ConverterParameter=dark}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 联机 -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconSettings}" Style="{StaticResource Icon}"
+                              Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="联机" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="260" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="我的昵称" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="显示在房间成员列表中。" Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <TextBox Grid.Column="1" Style="{StaticResource AppTextBox}"
+                                 Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}" Tag="例如：Steve" />
+                    </Grid>
+
+                    <Border Height="1" Background="{DynamicResource Divider}" Margin="0,14,0,0" />
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="关闭主窗口时最小化到托盘" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="联机不会中断，可从托盘图标重新打开窗口。" Style="{StaticResource MutedText}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource Switch}" IsChecked="{Binding CloseToTray}" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="断开后自动重新连接" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="加入房间时连接中断会自动重试最多 3 次。" Style="{StaticResource MutedText}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource Switch}" IsChecked="{Binding AutoReconnect}" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="自动扫描本机端口" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="定时检测本机监听的端口，自动发现没有广播的 Minecraft 服务器。"
+                                       Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource Switch}" IsChecked="{Binding AutoDetectPorts}" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="主动测量到房主的延迟" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="加入房间后，通过脚手架协议定时测量往返延迟（会额外建立一条本地转发）。"
+                                       Style="{StaticResource MutedText}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource Switch}" IsChecked="{Binding LatencyProbe}" />
+                    </Grid>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="状态变化时显示托盘通知" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="窗口最小化或隐藏时，用系统通知提醒房间状态变化。" Style="{StaticResource MutedText}"
+                                       Margin="0,3,0,0" />
+                        </StackPanel>
+                        <CheckBox Grid.Column="1" Style="{StaticResource Switch}" IsChecked="{Binding NotifyOnEvents}" />
+                    </Grid>
+
+                    <Border Height="1" Background="{DynamicResource Divider}" Margin="0,14,0,0" />
+
+                    <StackPanel Margin="0,14,0,0">
+                        <TextBlock Text="附加 EasyTier 公共节点（可选）" Style="{StaticResource BodyText}" />
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,3,0,0"
+                                   Text="每行一个节点地址，会与核心内置的公共节点一起使用。直连困难时可添加自己信任的节点。" />
+                        <TextBox Style="{StaticResource MultilineTextBox}" Margin="0,10,0,0"
+                                 Text="{Binding ExtraNodes, UpdateSourceTrigger=PropertyChanged}"
+                                 Tag="例如：tcp://your-node.example.com:11010" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 数据 -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconFolder}" Style="{StaticResource Icon}"
+                              Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="数据" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <TextBlock Text="数据目录" Style="{StaticResource BodyText}" />
+                            <TextBlock Text="{Binding DataDirectory}" Style="{StaticResource MutedText}" Margin="0,3,0,0"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0"
+                                       Text="设置、联机历史、日志与释放出的联机核心都保存在这里。在程序同级目录创建 portable.txt 可切换为便携模式。" />
+                        </StackPanel>
+                        <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="打开目录"
+                                VerticalAlignment="Center" Command="{Binding OpenDataFolderCommand}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 关于 -->
+            <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconInfo}" Style="{StaticResource Icon}"
+                              Stroke="{DynamicResource TextSecondary}" />
+                        <TextBlock Text="关于" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding CoreVersionText}" Style="{StaticResource BodyText}" Margin="0,14,0,0"
+                               FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding AboutText}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button Style="{StaticResource SecondaryButton}" Content="查看陶瓦联机开源项目"
+                                Command="{Binding OpenProjectPageCommand}" />
+                    </StackPanel>
+
+                    <Border Style="{StaticResource CardAlt}" Margin="0,14,0,0" Padding="12">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconShield}" Style="{StaticResource Icon}"
+                                  Stroke="{DynamicResource TextMuted}" />
+                            <TextBlock Style="{StaticResource MutedText}" Margin="10,0,0,0"
+                                       Text="本程序打包了未经修改的 Terracotta 官方二进制，并通过其进程间通信接口调用；界面中已标注 Terracotta 与 EasyTier 的版权署名。" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

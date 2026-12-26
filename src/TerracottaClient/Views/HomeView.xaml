@@ -1,0 +1,275 @@
+<UserControl x:Class="TerracottaClient.Views.HomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,6,0">
+        <StackPanel MaxWidth="1000" HorizontalAlignment="Stretch">
+
+            <!-- ================= 主要操作入口 ================= -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 创建房间 -->
+                <Border Grid.Column="0" Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource AccentSoft}">
+                                <Path Data="{StaticResource IconCube}" Style="{StaticResource Icon}" Width="22" Height="22"
+                                      Stroke="{DynamicResource Accent}" />
+                            </Border>
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="创建房间" Style="{StaticResource TitleText}" FontSize="17" />
+                                <TextBlock Text="我是房主 · 邀请朋友加入" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,16,0,0"
+                                   Text="在游戏中进入存档并点击「对局域网开放」，然后创建房间。把房间码发给朋友，对方粘贴即可加入。" />
+
+                        <Border Style="{StaticResource CardAlt}" Padding="12,10" Margin="0,14,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconPort}" Style="{StaticResource Icon}" Width="16" Height="16"
+                                      Stroke="{DynamicResource TextMuted}" />
+                                <TextBlock Text="{Binding EffectivePortText}" Style="{StaticResource MutedText}"
+                                           Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <Button Style="{StaticResource PrimaryButton}" Content="创建房间" Height="44"
+                                Margin="0,16,0,0" Command="{Binding CreateRoomCommand}"
+                                FontSize="14" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 加入房间 -->
+                <Border Grid.Column="2" Style="{StaticResource Card}" Padding="22">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource InfoSoft}">
+                                <Path Data="{StaticResource IconEnter}" Style="{StaticResource Icon}" Width="22" Height="22"
+                                      Stroke="{DynamicResource Info}" />
+                            </Border>
+                            <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="加入房间" Style="{StaticResource TitleText}" FontSize="17" />
+                                <TextBlock Text="我有房间码" Style="{StaticResource MutedText}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource SecondaryText}" Margin="0,16,0,0"
+                                   Text="粘贴朋友发来的房间码。加入成功后，在游戏的「多人游戏」列表里就能直接看到房间。" />
+
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Style="{StaticResource CodeTextBox}"
+                                     Text="{Binding RoomCodeInput, UpdateSourceTrigger=PropertyChanged}"
+                                     Tag="U/XXXX-XXXX-XXXX-XXXX" />
+                            <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Width="46" Height="44"
+                                    Margin="8,0,0,0" Command="{Binding PasteCommand}" ToolTip="从剪贴板粘贴">
+                                <Path Data="{StaticResource IconPaste}" Style="{StaticResource Icon}"
+                                      Stroke="{DynamicResource TextSecondary}" />
+                            </Button>
+                        </Grid>
+
+                        <TextBlock Text="{Binding JoinError}" Style="{StaticResource MutedText}"
+                                   Foreground="{DynamicResource Danger}" Margin="2,6,0,0"
+                                   Visibility="{Binding HasJoinError, Converter={StaticResource BoolVisibility}}" />
+
+                        <Button Style="{StaticResource PrimaryButton}" Content="加入房间" Height="44"
+                                Margin="0,16,0,0" Command="{Binding JoinRoomCommand}"
+                                IsEnabled="{Binding JoinButtonEnabled}" FontSize="14" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ================= 昵称与本机服务器 ================= -->
+            <Grid Margin="0,18,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 昵称 -->
+                <Border Grid.Column="0" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconUsers}" Style="{StaticResource Icon}"
+                                  Stroke="{DynamicResource TextSecondary}" />
+                            <TextBlock Text="我的昵称" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                                   Text="会显示在房间成员列表中，留空则使用默认名称。" />
+                        <TextBox Style="{StaticResource AppTextBox}" Margin="0,12,0,0"
+                                 Text="{Binding PlayerName, UpdateSourceTrigger=PropertyChanged}"
+                                 Tag="例如：Steve" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 本机 Minecraft -->
+                <Border Grid.Column="2" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconServer}" Style="{StaticResource Icon}"
+                                      Stroke="{DynamicResource TextSecondary}" />
+                                <TextBlock Text="本机 Minecraft" Style="{StaticResource SectionTitle}" Margin="10,0,0,0" />
+                                <Border Style="{StaticResource Pill}" Margin="10,0,0,0" Padding="8,3"
+                                        Visibility="{Binding IsScanning, Converter={StaticResource BoolVisibility}}">
+                                    <TextBlock Text="扫描中…" Style="{StaticResource MutedText}" FontSize="11" />
+                                </Border>
+                            </StackPanel>
+                            <Button Style="{StaticResource IconButton}" HorizontalAlignment="Right"
+                                    Command="{Binding RefreshScanCommand}" ToolTip="重新扫描本机端口">
+                                <Path Data="{StaticResource IconRefresh}" Style="{StaticResource Icon}"
+                                      Stroke="{DynamicResource TextSecondary}" />
+                            </Button>
+                        </Grid>
+
+                        <TextBlock Text="{Binding DetectHint}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" />
+
+                        <ItemsControl ItemsSource="{Binding Servers}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border x:Name="Row" Style="{StaticResource CardAlt}" Padding="12,10"
+                                            Margin="0,0,0,8" Cursor="Hand" Tag="{Binding Port}"
+                                            MouseLeftButtonUp="OnServerClick">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Style="{StaticResource Pill}" Background="{DynamicResource AccentSoft}"
+                                                    BorderBrush="{DynamicResource AccentBorder}" Padding="10,5">
+                                                <TextBlock Text="{Binding Port}" FontFamily="{StaticResource FontMono}"
+                                                           FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource Accent}" />
+                                            </Border>
+                                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Motd}" Style="{StaticResource BodyText}"
+                                                           TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Subtitle}" Style="{StaticResource MutedText}"
+                                                           Margin="0,2,0,0" />
+                                            </StackPanel>
+                                            <Path Grid.Column="2" x:Name="Check" Data="{StaticResource IconCheck}"
+                                                  Style="{StaticResource Icon}" Stroke="{DynamicResource Accent}"
+                                                  Visibility="Collapsed" />
+                                        </Grid>
+                                    </Border>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Selected}" Value="True">
+                                            <Setter TargetName="Check" Property="Visibility" Value="Visible" />
+                                            <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Accent}" />
+                                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource AccentSoft}" />
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- 手动端口 -->
+                        <Border Style="{StaticResource CardAlt}" Padding="12" Margin="0,4,0,0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconPort}" Style="{StaticResource Icon}" Width="16" Height="16"
+                                          Stroke="{DynamicResource TextMuted}" />
+                                    <TextBlock Text="手动指定端口" Style="{StaticResource BodyText}" Margin="8,0,0,0" />
+                                    <Border Style="{StaticResource Pill}" Margin="10,0,0,0" Padding="8,3"
+                                            Background="{DynamicResource AccentSoft}" BorderBrush="{DynamicResource AccentBorder}"
+                                            Visibility="{Binding HasManualPort, Converter={StaticResource BoolVisibility}}">
+                                        <TextBlock Text="{Binding ManualPortBadge}" FontSize="11"
+                                                   Foreground="{DynamicResource Accent}" />
+                                    </Border>
+                                </StackPanel>
+                                <Grid Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Grid.Column="0" Style="{StaticResource AppTextBox}"
+                                             Text="{Binding ManualPortText, UpdateSourceTrigger=PropertyChanged}"
+                                             Tag="例如 25565" />
+                                    <Button Grid.Column="1" Style="{StaticResource SecondaryButton}" Content="使用此端口"
+                                            Margin="8,0,0,0" Command="{Binding ApplyManualPortCommand}" />
+                                    <Button Grid.Column="2" Style="{StaticResource GhostButton}" Content="清除"
+                                            Margin="4,0,0,0" Command="{Binding ClearManualPortCommand}"
+                                            Visibility="{Binding HasManualPort, Converter={StaticResource BoolVisibility}}" />
+                                </Grid>
+                                <TextBlock Text="{Binding ManualPortError}" Style="{StaticResource MutedText}"
+                                           Foreground="{DynamicResource Danger}" Margin="2,6,0,0"
+                                           Visibility="{Binding HasManualPortError, Converter={StaticResource BoolVisibility}}" />
+                                <TextBlock Style="{StaticResource MutedText}" Margin="2,6,0,0"
+                                           Text="核心只会自动发现「对局域网开放」的端口。若你的服务器不广播（例如独立服务端），可在此指定，我们会先校验它确实是 Minecraft 服务器再使用。" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ================= 使用步骤 ================= -->
+            <Border Style="{StaticResource Card}" Margin="0,18,0,0">
+                <StackPanel>
+                    <TextBlock Text="联机步骤" Style="{StaticResource SectionTitle}" />
+                    <Grid Margin="0,14,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="24" Height="24" CornerRadius="7" Background="{DynamicResource AccentSoft}">
+                                    <TextBlock Text="1" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Accent}" />
+                                </Border>
+                                <TextBlock Text="开放局域网" Style="{StaticResource BodyText}" FontWeight="SemiBold"
+                                           Margin="10,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                                       Text="房主用 PCL 等启动器进入存档，按 ESC → 对局域网开放。" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="24" Height="24" CornerRadius="7" Background="{DynamicResource AccentSoft}">
+                                    <TextBlock Text="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Accent}" />
+                                </Border>
+                                <TextBlock Text="创建并分享房间码" Style="{StaticResource BodyText}" FontWeight="SemiBold"
+                                           Margin="10,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                                       Text="点击「创建房间」，复制生成的房间码发给朋友。" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="4">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="24" Height="24" CornerRadius="7" Background="{DynamicResource AccentSoft}">
+                                    <TextBlock Text="3" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource Accent}" />
+                                </Border>
+                                <TextBlock Text="朋友加入" Style="{StaticResource BodyText}" FontWeight="SemiBold"
+                                           Margin="10,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource MutedText}" Margin="0,8,0,0"
+                                       Text="朋友粘贴房间码并加入，在多人游戏列表中直接进入房间。" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
